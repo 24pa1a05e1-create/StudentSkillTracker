@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Skill Tracker</title>
+    
+    <!-- Fonts & Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Phosphor Icons Script -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['"Plus Jakarta Sans"', 'sans-serif'] },
+                    colors: { primary: '#4f46e5', secondary: '#10b981', dark: '#0f172a' },
+                    boxShadow: { 'glow': '0 0 20px rgba(79, 70, 229, 0.3)' }
+                }
+            }
+        }
+    </script>
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-[#f8fafc] bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-indigo-50 via-slate-50 to-purple-50 text-slate-800 font-sans min-h-screen flex flex-col">
+
+    <!-- Navigation Bar -->
+    <nav class="glass shadow-sm z-10 sticky top-0 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-20 items-center">
+                <div class="flex items-center gap-3 cursor-pointer group" onclick="app.logout()">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-indigo-600 to-purple-600 text-white flex items-center justify-center shadow-glow group-hover:scale-110 group-hover:rotate-3 transition-all duration-300">
+                        <i class="ph-fill ph-student text-2xl"></i>
+                    </div>
+                    <span class="font-extrabold text-2xl tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-indigo-700 to-purple-600">SkillTracker</span>
+                </div>
+                <div id="nav-user-info" class="hidden items-center gap-4">
+                    <div class="flex flex-col text-right hidden sm:flex">
+                        <span id="nav-user-name" class="font-bold text-slate-800 leading-tight"></span>
+                        <span id="nav-user-role" class="text-[10px] font-bold uppercase tracking-widest text-indigo-600"></span>
+                    </div>
+                    <div class="w-10 h-10 rounded-full bg-indigo-100 flex items-center justify-center text-indigo-700 font-bold border-2 border-white shadow-sm" id="nav-user-avatar"></div>
+                    <button onclick="app.logout()" class="hover:text-red-600 hover:bg-red-50 text-slate-400 p-2.5 rounded-full transition-all duration-300" title="Logout">
+                        <i class="ph-bold ph-power text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content Area -->
+    <main class="flex-grow w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 relative">
+        <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+        <!-- VIEW: Landing Page -->
+        <section id="view-landing" class="fade-in max-w-5xl mx-auto mt-12 sm:mt-20">
+            <div class="text-center mb-16 relative">
+                <span class="px-4 py-1.5 rounded-full bg-indigo-100/80 text-indigo-700 text-sm font-bold tracking-wide border border-indigo-200/50 mb-6 inline-block">🚀 Ready to Learn</span>
+                <h1 class="text-5xl sm:text-7xl font-extrabold text-slate-900 mb-6 tracking-tight">Welcome to <span class="bg-clip-text text-transparent bg-gradient-to-r from-indigo-600 to-purple-600">SkillTracker</span></h1>
+                <p class="text-lg sm:text-xl text-slate-500 max-w-2xl mx-auto">A unified platform to track academic progress and discover new opportunities.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 px-4">
+                <!-- HOD Portal Card (Now with Icon!) -->
+                <div class="glass rounded-3xl p-8 hover:-translate-y-2 hover:shadow-lg transition-all duration-300 cursor-pointer text-center group" onclick="app.showLogin('hod')">
+                    <div class="w-20 h-20 mx-auto bg-gradient-to-br from-indigo-100 to-indigo-50 text-indigo-600 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 group-hover:rotate-6 transition-transform shadow-sm">
+                        <i class="ph-fill ph-buildings text-4xl"></i>
+                    </div>
+                    <h2 class="text-2xl font-bold mb-3">HOD Portal</h2>
+                    <p class="text-sm text-slate-500">Manage department analytics and post opportunities.</p>
+                </div>
+
+                <!-- Teacher Portal Card (Now with Icon!) -->
+                <div class="glass rounded-3xl p-8 hover:-translate-y-2 hover:shadow-lg transition-all duration-300 cursor-pointer text-center group" onclick="app.showLogin('teacher')">
+                    <div class="w-20 h-20 mx-auto bg-gradient-to-br from-emerald-100 to-emerald-50 text-emerald-600 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 group-hover:-rotate-6 transition-transform shadow-sm">
+                        <i class="ph-fill ph-chalkboard-teacher text-4xl"></i>
+                    </div>
+                    <h2 class="text-2xl font-bold mb-3">Teacher Portal</h2>
+                    <p class="text-sm text-slate-500">Track student courses and update performance.</p>
+                </div>
+
+                <!-- Student Portal Card (Now with Icon!) -->
+                <div class="glass rounded-3xl p-8 hover:-translate-y-2 hover:shadow-lg transition-all duration-300 cursor-pointer text-center group" onclick="app.showLogin('student')">
+                    <div class="w-20 h-20 mx-auto bg-gradient-to-br from-blue-100 to-blue-50 text-blue-600 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 group-hover:rotate-6 transition-transform shadow-sm">
+                        <i class="ph-fill ph-graduation-cap text-4xl"></i>
+                    </div>
+                    <h2 class="text-2xl font-bold mb-3">Student Portal</h2>
+                    <p class="text-sm text-slate-500">View enrolled courses and update personal tech skills.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- VIEW: Login Form -->
+        <section id="view-login" class="hidden-view fade-in max-w-md mx-auto mt-20 relative">
+            <div class="absolute -inset-1 bg-gradient-to-r from-indigo-500 to-purple-500 rounded-[2rem] blur opacity-20"></div>
+            <div class="glass rounded-[2rem] shadow-2xl overflow-hidden relative border border-white/60">
+                <div class="p-8 pb-4 text-center relative">
+                    <button onclick="app.showLanding()" class="absolute left-6 top-8 text-slate-400 hover:text-indigo-600 bg-white rounded-full p-2 shadow-sm transition-colors">
+                        <i class="ph-bold ph-arrow-left text-xl"></i>
+                    </button>
+                    <div id="login-icon" class="w-20 h-20 mx-auto rounded-2xl flex items-center justify-center mb-4 text-4xl shadow-inner bg-white"></div>
+                    <h2 id="login-title" class="text-3xl font-extrabold text-slate-800">Login</h2>
+                </div>
+                <div class="p-8 pt-4">
+                    <form id="login-form" onsubmit="app.handleLogin(event)" class="space-y-5">
+                        <input type="hidden" id="login-role">
+                        
+                        <!-- Username Field with Icon -->
+                        <div>
+                            <label class="block text-sm font-bold text-slate-700 mb-1.5">Username</label>
+                            <div class="relative">
+                                <i class="ph-fill ph-user absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 text-lg"></i>
+                                <input type="text" id="login-username" required class="w-full pl-11 pr-4 py-3 bg-white/50 border border-slate-200 rounded-xl outline-none font-medium focus:ring-4 focus:ring-indigo-500/10 focus:border-indigo-500 transition-all">
+                            </div>
+                        </div>
+
+                        <!-- Password Field with Icon -->
+                        <div>
+                            <label class="block text-sm font-bold text-slate-700 mb-1.5">Password</label>
+                            <div class="relative">
+                                <i class="ph-fill ph-lock-key absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 text-lg"></i>
+                                <input type="password" id="login-password" required class="w-full pl-11 pr-4 py-3 bg-white/50 border border-slate-200 rounded-xl outline-none font-medium focus:ring-4 focus:ring-indigo-500/10 focus:border-indigo-500 transition-all">
+                            </div>
+                        </div>
+
+                        <button type="submit" class="w-full bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white font-bold py-3.5 rounded-xl mt-2 flex justify-center items-center gap-2 shadow-md hover:shadow-glow transition-all active:scale-[0.98]">
+                            Sign In <i class="ph-bold ph-arrow-right"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- VIEW: Dashboard -->
+        <section id="view-dashboard" class="hidden-view fade-in">
+            <div id="dashboard-content"></div>
+        </section>
+    </main>
+
+    <!-- Scripts - Order is important! -->
+    <script src="js/db.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
